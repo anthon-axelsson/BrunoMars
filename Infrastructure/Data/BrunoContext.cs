@@ -6,8 +6,8 @@ namespace Infrastructure.Data;
 
 public class BrunoContext : DbContext
 {
-    public DbSet<Customer> Customers { get; set; }
-    public DbSet<Cars> Cars { get; set; }
+    public DbSet<Customers> Customers { get; set; }
+    public DbSet<Vehicles> Vehicles { get; set; }
 
     // Avalonia has no DI container, so the context configures itself.
     // This is where the connection string lives: a SQLite file next to the app.
@@ -18,7 +18,7 @@ public class BrunoContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfiguration(new CustomerConfiguration());
-        // TODO (Yan): modelBuilder.ApplyConfiguration(new CarsConfiguration());
+        modelBuilder.ApplyConfiguration(new CustomersConfiguration());
+        // TODO (Yan): modelBuilder.ApplyConfiguration(new VehiclesConfiguration());
     }
 }

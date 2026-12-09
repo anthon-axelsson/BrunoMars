@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Configuration;
 
-public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
+public class CustomersConfiguration : IEntityTypeConfiguration<Customers>
 {
-    public void Configure(EntityTypeBuilder<Customer> builder)
+    public void Configure(EntityTypeBuilder<Customers> builder)
     {
         builder.ToTable("customers");
 
@@ -30,7 +30,7 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
 
         builder.HasIndex(c => c.Email).IsUnique();
 
-        builder.Property(c => c.Phone)
+        builder.Property(c => c.PhoneNumber)
             .HasColumnName("phone")
             .HasMaxLength(15);
 
@@ -38,7 +38,7 @@ public class CustomerConfiguration : IEntityTypeConfiguration<Customer>
         // in the customers table instead of a separate addresses table.
         builder.OwnsOne(c => c.Address);
 
-        // TODO (Yan): the Customer 1 -> many Cars relation with DeleteBehavior.SetNull
-        // goes in CarsConfiguration (write it there, not here).
+        // TODO (Yan): the Customers 1 -> many Vehicles relation with DeleteBehavior.SetNull
+        // goes in VehiclesConfiguration (write it there, not here).
     }
 }
