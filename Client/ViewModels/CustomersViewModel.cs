@@ -1,6 +1,6 @@
 namespace Client.ViewModels
 {
-    public class CustomersViewModel
+    public class CustomersViewModel : ViewModelBase
     {
         
     }
