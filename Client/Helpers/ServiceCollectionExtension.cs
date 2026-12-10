@@ -1,3 +1,9 @@
+using System;
+using Client.Enums;
+using Client.Factories;
+using Client.Interfaces;
+using Client.ViewModels;
+using Client.Views;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Configuration;
 using Microsoft.EntityFrameworkCore;
@@ -31,6 +37,23 @@ public static class ServiceCollectionExtensions
                 serviceProvider.GetRequiredService<IMongoClient>();
 
             options.UseMongoDB(mongoClient, "BrunoDb");
+        });
+
+        services.AddSingleton<IPageViewFactory, PageViewFactory>();
+
+        services.AddSingleton<MainWindowViewModel>();
+        services.AddTransient<HomeViewModel>();
+        services.AddTransient<CustomersViewModel>();
+        services.AddTransient<VehiclesViewModel>();
+        
+        
+        services.AddSingleton<Func<PageViewsEnum, ViewModelBase>>(c => name => name switch
+        {
+            PageViewsEnum.Home => c.GetRequiredService<HomeViewModel>(),
+            PageViewsEnum.Customers => c.GetRequiredService<CustomersViewModel>(),
+            PageViewsEnum.Vehicles => c.GetRequiredService<VehiclesViewModel>(),
+            _ => throw new InvalidOperationException()
+            
         });
 
         // Generic repository

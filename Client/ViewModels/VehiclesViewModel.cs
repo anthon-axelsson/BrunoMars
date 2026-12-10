@@ -94,7 +94,7 @@ public partial class VehiclesViewModel : ViewModelBase
             _mainWindowViewModel!.IsBusy = true;
             if (_vehicleRepo is not null)
             {
-                var entities = await _vehicleRepo.ListAsync(new VehicleSpecification(SearchValue, null));
+                var entities = await _vehicleRepo.ListAllAsync();
                 Vehicle = new ObservableCollection<VehicleListDto>(entities.Select(p => p.MapTo()).ToList());
             }
         }
