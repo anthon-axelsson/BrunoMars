@@ -1,34 +1,24 @@
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.DependencyInjection;
-using Client.Helpers;
-using Infrastructure.Data;
-using Core.Entities;
-using System.Collections.Generic;
+﻿using Avalonia;
 using System;
 
-var configuration = new ConfigurationBuilder()
-    .AddInMemoryCollection(new Dictionary<string, string?>
-    {
-        ["ConnectionStrings:MongoDb"] = "mongodb://localhost:27017"
-    })
-    .Build();
+namespace Client;
 
-var services = new ServiceCollection();
-services.AddServices(configuration);
-
-var serviceProvider = services.BuildServiceProvider();
-
-using var scope = serviceProvider.CreateScope();
-var context = scope.ServiceProvider.GetRequiredService<BrunoContext>();
-
-var testCustomer = new Customers
+sealed class Program
 {
-    FirstName = "Anna",
-    LastName = "Svensson"
-};
+    // Initialization code. Don't use any Avalonia, third-party APIs or any
+    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
+    // yet and stuff might break.
+    [STAThread]
+    public static void Main(string[] args) => BuildAvaloniaApp()
+        .StartWithClassicDesktopLifetime(args);
 
-context.Customers.Add(testCustomer);
-await context.SaveChangesAsync();
-
-Console.WriteLine("Saved customer to MongoDB!");
-
+    // Avalonia configuration, don't remove; also used by visual designer.
+    public static AppBuilder BuildAvaloniaApp()
+        => AppBuilder.Configure<App>()
+            .UsePlatformDetect()
+#if DEBUG
+            .WithDeveloperTools()
+#endif
+            .WithInterFont()
+            .LogToTrace();
+}
