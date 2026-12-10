@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 
-namespace Client.Views
+namespace Core.Entities
 {
-    public class FirstView
+    public class Cars : BaseEntity
     {
         
     }
