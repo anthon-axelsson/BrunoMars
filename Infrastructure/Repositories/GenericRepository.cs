@@ -27,6 +27,11 @@ public class GenericRepository<T>(BrunoContext context) : IGenericRepository<T> 
         return await context.Set<T>().ToListAsync();
     }
 
+    public async Task<IReadOnlyList<T>> ListAsync(ISpecification<T> specification)
+    {
+        return await QueryGenerator<T>.CreateQuery(context.Set<T>().AsQueryable(), specification).ToListAsync();
+    }
+
     public async Task<bool> SaveAllAsync()
     {
         return await context.SaveChangesAsync() > 0;

@@ -5,8 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Repositories;
 
-public class CustomerRepository(BrunoContext context) : GenericRepository<Customers>(context), ICustomerRepository
+public class CustomerRepository(BrunoContext context) : GenericRepository<Customer>(context), ICustomerRepository
 {
-    public async Task<Customers?> FindByRegistrationAsync(string email) => 
+    public async Task<Customer?> FindByRegistrationAsync(string email) => 
     await context.Customers.FirstOrDefaultAsync(v => v.Email == email);
 }

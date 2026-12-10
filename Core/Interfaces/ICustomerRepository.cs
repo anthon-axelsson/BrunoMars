@@ -2,7 +2,7 @@ using Core.Entities;
 
 namespace Core.Interfaces;
 
-public interface ICustomerRepository : IGenericRepository<Customers>
+public interface ICustomerRepository : IGenericRepository<Customer>
 {
-    Task<Customers?> FindByRegistrationAsync(string email);
+    Task<Customer?> FindByRegistrationAsync(string email);
 }

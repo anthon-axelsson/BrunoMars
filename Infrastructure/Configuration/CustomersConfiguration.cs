@@ -4,9 +4,9 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace Infrastructure.Configuration;
 
-public class CustomersConfiguration : IEntityTypeConfiguration<Customers>
+public class CustomersConfiguration : IEntityTypeConfiguration<Customer>
 {
-    public void Configure(EntityTypeBuilder<Customers> builder)
+    public void Configure(EntityTypeBuilder<Customer> builder)
     {
         builder.ToTable("customers");
 

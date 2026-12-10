@@ -2,9 +2,9 @@ using Core.Entities;
 
 namespace Core.Specifications;
 
-public class VehiclSpecification : BaseSpecification<Vehicles>
+public class VehicleSpecification : BaseSpecification<Vehicles>
 {
-    public VehiclSpecification(string? searchValue, string? sort) : base(c =>
+    public VehicleSpecification(string? searchValue, string? sort) : base(c =>
         string.IsNullOrWhiteSpace(searchValue) || c.Model.ToLower().Contains(searchValue.ToLower())
     )
     {
@@ -20,7 +20,5 @@ public class VehiclSpecification : BaseSpecification<Vehicles>
                 AddOrderByAscending(c => c.Model);
                 break;
         }
-
-        AddInclude(c => c.Brand!);
     }
 }

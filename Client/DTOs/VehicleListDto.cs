@@ -1,10 +1,9 @@
 namespace Client.DTOs;
 
-public class VehicleListDTO
+public class VehicleListDto
 {
-    // public int Id { get; set; }
-    // public required string ItemNumber { get; set; }
-    // public required string Name { get; set; }
-    // public decimal Price { get; set; }
-    // public required string Supplier { get; set; }
+    public int Id { get; set; }
+    public string? Brand { get; set; }
+    public string? Model { get; set; }
+    public int Price { get; set; }
 }
