@@ -27,7 +27,7 @@ public partial class VehiclesViewModel : ViewModelBase
     public partial string SearchValue { get; set; } = string.Empty;
 
     [ObservableProperty]
-    public partial ObservableCollection<VehichleListDto> Vehicle { get; set; } = [];
+    public partial ObservableCollection<CarListDto> Vehicle { get; set; } = [];
 
     public VehiclesViewModel()
     {
@@ -106,7 +106,7 @@ public partial class VehiclesViewModel : ViewModelBase
             if (_vehicleRepo is not null)
             {
                 var entities = await _vehicleRepo.ListAsync(new Vehiclepecification(SearchValue, null));
-                Vehicle = new ObservableCollection<VehichleListDto>(entities.Select(p => p.MapTo()).ToList());
+                Vehicle = new ObservableCollection<CarListDto>(entities.Select(p => p.MapTo()).ToList());
             }
         }
         catch (Exception ex)
