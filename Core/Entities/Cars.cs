@@ -5,7 +5,7 @@ using System.Threading.Tasks;
 
 namespace Core.Entities
 {
-    public class Cars
+    public class Cars : BaseEntity
     {
         
     }
