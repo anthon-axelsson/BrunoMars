@@ -6,15 +6,15 @@ namespace Client.Extensions;
 
 public static class CarMapping
 {
-    public static carListDto MapTo(this Cars car)
+    public static VehicleListDTO MapTo(this Vehicles vehicles)
     {
-        return new carListDto
+        return new VehicleListDTO
         {
-            Id = car.Id,
-            Name = car.Name,
-            Price = car.Price,
-            ItemNumber = car.ItemNumber,
-            Supplier = car.Supplier is null ? "Saknas" : car.Supplier.Name
+            // Id = car.Id,
+            // Name = car.Name,
+            // Price = car.Price,
+            // ItemNumber = car.ItemNumber,
+            // Supplier = car.Supplier is null ? "Saknas" : car.Supplier.Name
         };
     }
 }

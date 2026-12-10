@@ -7,14 +7,14 @@ using Core.Interfaces;
 using System.Linq;
 using Client.DTOs;
 using Core.Entities;
-using Core.Specifications;
 using Client.Extensions;
+using Core.Specifications;
 
 namespace Client.ViewModels;
 //kopierad av ProductsViewModel (ändrat instanser av produkts till "vehicles")
 public partial class VehiclesViewModel : ViewModelBase
 {
-    private readonly IGenericRepository<Cars>? _vehicleRepo;
+    private readonly IGenericRepository<Vehicles>? _vehicleRepo;
     // private readonly IProductRepository? _vehicleRepo;
     private readonly MainWindowViewModel? _mainWindowViewModel;
     private string _vehicleId = string.Empty;
@@ -34,7 +34,7 @@ public partial class VehiclesViewModel : ViewModelBase
         PageTitle = "Våra Fordon";
     }
 
-    public VehiclesViewModel(IGenericRepository<Cars> repo, MainWindowViewModel mainWindowViewModel)
+    public VehiclesViewModel(IGenericRepository<Vehicles> repo, MainWindowViewModel mainWindowViewModel)
     {
         _mainWindowViewModel = mainWindowViewModel;
         _vehicleRepo = repo;
@@ -80,18 +80,7 @@ public partial class VehiclesViewModel : ViewModelBase
     }
 
     [RelayCommand]
-    private async Task Edit(int id)
-    {
-        var vehicle = await _vehicleRepo!.FindByIdAsync(id);
-        if (vehicle is not null)
-        {
-            Console.WriteLine(vehicle.Name);
-        }
-        else
-        {
-            Console.WriteLine("Hittade inget!!!");
-        }
-    }
+
 
     private async void Init()
     {
