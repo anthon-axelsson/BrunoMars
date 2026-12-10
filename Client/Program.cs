@@ -3,6 +3,8 @@ using Microsoft.Extensions.DependencyInjection;
 using Client.Helpers;
 using Infrastructure.Data;
 using Core.Entities;
+using System.Collections.Generic;
+using System;
 
 var configuration = new ConfigurationBuilder()
     .AddInMemoryCollection(new Dictionary<string, string?>
@@ -29,3 +31,4 @@ context.Customers.Add(testCustomer);
 await context.SaveChangesAsync();
 
 Console.WriteLine("Saved customer to MongoDB!");
+
