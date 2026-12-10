@@ -1,12 +1,12 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
+using Core.Entities;
 
-namespace Infrastructure.Data
+namespace Infrastructure.Data;
+
+public class BrunoContext(DbContextOptions options) : DbContext(options)
 {
-    public class BrunoContext
-    {
-        
-    }
+    public DbSet<Customers> Customers { get; set; }
+    public DbSet<Vehicles> Vehicles { get; set; }
+
+    
 }
